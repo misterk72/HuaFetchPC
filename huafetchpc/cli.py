@@ -32,14 +32,6 @@ def _build_parser() -> argparse.ArgumentParser:
     fetch_parser.add_argument("--cache-file", type=str, default=config.DEFAULT_CACHE_PATH, help="Session cache file")
     fetch_parser.add_argument("--timeout", type=float, default=config.DEFAULT_TIMEOUT, help="HTTP timeout in seconds")
     fetch_parser.add_argument("--country-code", type=str, default=config.DEFAULT_COUNTRY_CODE, help="Country code sent to login API")
-    fetch_parser.add_argument("--port", type=int, default=config.DEFAULT_PORT, help="Deprecated: ignored in manual auth mode")
-    fetch_parser.add_argument(
-        "--auth-method",
-        type=str,
-        choices=["zepp", "xiaomi"],
-        default=config.DEFAULT_AUTH_METHOD,
-        help="Authentication backend (default: zepp)",
-    )
     fetch_parser.add_argument("--verbose", action="store_true", help="Enable verbose logs")
 
     return parser
@@ -70,9 +62,7 @@ def _run_fetch(args: argparse.Namespace) -> int:
         session = auth.authenticate_interactive(
             timeout=args.timeout,
             country_code=args.country_code,
-            port=args.port,
             verbose=args.verbose,
-            auth_method=args.auth_method,
         )
         cache.save_session(args.cache_file, session)
         if args.verbose:

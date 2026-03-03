@@ -4,7 +4,6 @@ PC CLI utility to fetch paired Huami/Zepp devices and auth keys.
 
 It provides:
 - Zepp/Amazfit authentication (default, via `huami-token`)
-- Xiaomi legacy authentication fallback
 - Wearables fetch + terminal table display
 - JSON export
 - Local session cache to avoid re-login every run
@@ -29,7 +28,7 @@ Default flow (recommended): Zepp login
 
 ```bash
 cd /home/kassabji/workspace/HuaFetchPC
-.venv/bin/python -m huafetchpc fetch --auth-method zepp --verbose --output /tmp/huafetchpc_run1.json
+.venv/bin/python -m huafetchpc fetch --verbose --output /tmp/huafetchpc_run1.json
 ```
 
 The command will:
@@ -38,17 +37,10 @@ The command will:
 3. Print a table in terminal
 4. Save JSON export
 
-## Authentication Methods
+## Authentication
 
-### 1. Zepp/Amazfit (`--auth-method zepp`)
-- Default mode
-- Uses the maintained `huami-token` package
-- Most reliable current flow
-
-### 2. Xiaomi legacy (`--auth-method xiaomi`)
-- Opens Xiaomi login URL
-- You paste redirected URL (or raw `code`) in terminal
-- Kept as fallback only
+- Zepp/Amazfit only
+- Implemented via the maintained `huami-token` package
 
 ## CLI Usage
 
@@ -62,7 +54,6 @@ Main options:
 - `--cache-file <path>`: custom cache location
 - `--timeout <sec>`: HTTP timeout
 - `--country-code <code>`: country code sent to login API
-- `--auth-method {zepp,xiaomi}`: auth backend
 - `--verbose`: technical logs
 
 ## Session Cache
@@ -96,9 +87,6 @@ Wearable fields:
 
 ## Troubleshooting
 
-- `Authentication error ... error_code=0106`:
-  - usually expired/invalid Xiaomi code
-  - prefer `--auth-method zepp`
 - `No module named huami_token`:
   - install dependencies in venv (`pip install -e .`)
 - `Invalid JSON payload returned by wearables API`:

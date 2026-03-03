@@ -3,31 +3,6 @@ from types import SimpleNamespace
 from huafetchpc import api, auth, cli
 from huafetchpc.models import SessionToken
 
-
-def test_auth_backend_fallback(monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    calls = []
-
-    def fake_http_json_request(*, url, method, timeout):  # type: ignore[no-untyped-def]
-        calls.append(url)
-        if "account-us2.huami.com" in url:
-            raise auth.AuthError("first backend failed")
-        return {
-            "token_info": {
-                "login_token": "l",
-                "app_token": "a",
-                "user_id": "u",
-            }
-        }
-
-    monkeypatch.setattr(auth, "_http_json_request", fake_http_json_request)
-
-    session = auth.exchange_request_code(request_code="abc", country_code="CN", timeout=5, verbose=False)
-
-    assert session.user_id == "u"
-    assert any("account-us2.huami.com" in call for call in calls)
-    assert any("account.huami.com" in call for call in calls)
-
-
 def test_cli_uses_cache_without_interactive_login(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
     cache_file = tmp_path / "session.json"
     cache_file.write_text('{"login_token":"l","app_token":"a","user_id":"u"}', encoding="utf-8")
